@@ -91,11 +91,11 @@ section{padding:64px 0 8px}
 .note{font-size:13px;color:var(--ink-3);margin-top:12px}
 
 /* leagues */
-.leagues{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:280px}
-.lg{border-radius:14px 14px 10px 10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:84px}
-.lg .nm{font-family:var(--serif);font-weight:700;font-size:24px}
-.lg .em{font-size:12px;color:var(--ink-2)}
-.lg .pl{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--orange)}
+.leagues{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:300px}
+.lg{border-radius:14px 14px 10px 10px;padding:12px 12px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:120px}
+.lg .nm{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.1}
+.lg .em{font-size:11.5px;line-height:1.35;color:var(--ink-2)}
+.lg .pl{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--orange);white-space:nowrap}
 .lg .pl small{font-size:11px;font-family:var(--sans);color:var(--ink-3)}
 .grades{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .gr{border-radius:12px;padding:12px 10px;font-size:13px}
@@ -269,6 +269,45 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
   section{padding-top:48px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* event memos */
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.mtabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px var(--sans);cursor:pointer;color:var(--ink-2)}
+.mtabs button[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.mshort{background:var(--orange-soft);border-radius:var(--r);padding:16px 18px;margin-bottom:18px}
+.mshort ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-weight:600;font-size:15px}
+.mst{gap:18px}
+.mst li p{margin-top:2px}
+.mnote{font-size:13px;color:#7A3410;background:var(--orange-soft);border-radius:10px;padding:8px 12px;margin-top:8px}
+.mul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2);display:grid;gap:4px}
+.steps-ol .mul li{display:list-item;font-size:13.5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.vs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink-2)}
+.vs b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.vs .no{border-color:#F0B3A6;background:#FDF1EE}
+.vs .no b::before{content:"✕ ";color:var(--red)}
+.vs .yes{border-color:#A9D8BC;background:#EEF8F2}
+.vs .yes b::before{content:"✓ ";color:var(--ok)}
+.mwarn{display:flex;gap:10px;background:#FDF1EE;border:1px solid #F0B3A6;color:#7A2418;border-radius:var(--r-sm);padding:12px 14px;font-size:14px;font-weight:500;margin-top:18px}
+.mwarn.geo{background:var(--orange-soft);border-color:#F3C9AE;color:#7A3410;margin-top:0}
+.mflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.mflow span{background:var(--card-2);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.mflow i{font-style:normal;color:var(--orange);font-weight:700}
+.mflow .st-end{background:var(--orange);color:#fff}
+.okl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;font-size:14px}
+.okl li{display:flex;gap:10px;color:rgba(255,255,255,.88)}
+.okl li::before{content:"✓";color:var(--orange-2);font-weight:700}
+.qrline{display:grid;grid-template-columns:1fr 2.2fr 1fr;margin-top:14px;border-radius:10px;overflow:hidden;font-size:12px;font-weight:600;text-align:center}
+.qrline span{padding:10px 6px}
+.qrline .early,.qrline .late{background:#FDF1EE;color:var(--red)}
+.qrline .ok{background:#2E8B57;color:#fff}
+.qrlbl{display:grid;grid-template-columns:1fr 1.1fr 1.1fr 1fr;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.qrlbl span:nth-child(1){grid-column:1/3;text-align:left;padding-left:calc(25% - 10px)}
+.qrlbl span:nth-child(2){text-align:center}
+.qrlbl span:nth-child(3){text-align:right}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.vs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -283,6 +322,7 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
       <a href="#year" data-i="nav_year"></a>
       <a href="#employee" data-i="nav_emp"></a>
       <a href="#event" data-i="nav_event"></a>
+      <a href="#memos" data-i="nav_memos"></a>
       <a href="#contacts" data-i="nav_links"></a>
       <a href="#instagram">Instagram</a>
     </nav>
@@ -648,6 +688,13 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
   </div>
 </section>
 
+<!-- MEMOS -->
+<section id="memos">
+  <div class="sec-head"><span class="eyebrow" data-i="mm_e"></span><h2 data-i="mm_t"></h2><p data-i="mm_lead"></p></div>
+  <div class="mtabs" role="tablist"><button role="tab" data-mt="pon" aria-selected="true" data-i="tab_pon"></button><button role="tab" data-mt="poff" aria-selected="false" data-i="tab_poff"></button><button role="tab" data-mt="on" aria-selected="false" data-i="tab_on"></button><button role="tab" data-mt="off" aria-selected="false" data-i="tab_off"></button></div>
+<div class="mpanel" id="mp-pon" role="tabpanel"><div class="mgrid"><div><div class="mshort"><span class="eyebrow" data-i="m_short"></span><ol><li data-i="p_s1"></li><li data-i="p_s2"></li><li data-i="p_s3_on"></li><li data-i="p_s4"></li></ol></div><ol class="steps-ol mst"><li><span class="n">1</span><div><b data-i="ps1"></b><p data-i="ps1d"></p><div class="vs"><div class=""><b data-i="ps1a"></b><span data-i="ps1ad"></span></div><div class=""><b data-i="ps1b"></b><span data-i="ps1bd"></span></div></div></div></li><li><span class="n">2</span><div><b data-i="ps2"></b><p data-i="ps2d"></p><ul class="mul"><li data-i="ps2n1"></li><li data-i="ps2n2"></li></ul></div></li><li><span class="n">3</span><div><b data-i="ps3"></b><p data-i="ps3d_on"></p></div></li><li><span class="n">4</span><div><b data-i="ps4_on"></b><p data-i="ps4d_on"></p></div></li></ol><div class="mwarn">⚠️ <span data-i="ps_warn"></span></div></div><div><div class="card"><h3 data-i="pf_t"></h3><div class="mflow"><span data-i="pf1"></span><i>→</i><span data-i="pf2"></span><i>→</i><span data-i="pf3"></span><i>→</i><span class="st-end">Social token</span></div><p class="small" style="margin-top:12px;color:var(--ink-2)" data-i="pf_imp"></p></div><div class="card dark" style="margin-top:12px"><h3 data-i="m_ck"></h3><ul class="okl"><li data-i="pc1"></li><li data-i="pc2_on"></li><li data-i="pc3"></li><li data-i="pc4"></li><li data-i="pc5"></li></ul></div></div></div></div><div class="mpanel" id="mp-poff" role="tabpanel" hidden><div class="mgrid"><div><div class="mshort"><span class="eyebrow" data-i="m_short"></span><ol><li data-i="p_s1"></li><li data-i="p_s2"></li><li data-i="p_s3_off"></li><li data-i="p_s4"></li></ol></div><ol class="steps-ol mst"><li><span class="n">1</span><div><b data-i="ps1"></b><p data-i="ps1d"></p><div class="vs"><div class=""><b data-i="ps1a"></b><span data-i="ps1ad"></span></div><div class=""><b data-i="ps1b"></b><span data-i="ps1bd"></span></div></div></div></li><li><span class="n">2</span><div><b data-i="ps2"></b><p data-i="ps2d"></p><ul class="mul"><li data-i="ps2n1"></li><li data-i="ps2n2"></li></ul></div></li><li><span class="n">3</span><div><b data-i="ps3"></b><p data-i="ps3d_off"></p></div></li><li><span class="n">4</span><div><b data-i="ps4_off"></b><p data-i="ps4d_off"></p><div class="mwarn geo" style="margin-top:10px">📍 <span data-i="ps_geo"></span></div></div></li></ol></div><div><div class="card"><h3 data-i="pf_t"></h3><div class="mflow"><span data-i="pf1"></span><i>→</i><span data-i="pf2"></span><i>→</i><span data-i="pf3"></span><i>→</i><span class="st-end">Social token</span></div><p class="small" style="margin-top:12px;color:var(--ink-2)" data-i="pf_imp"></p></div><div class="card dark" style="margin-top:12px"><h3 data-i="m_ck"></h3><ul class="okl"><li data-i="pc1"></li><li data-i="pc2"></li><li data-i="pc3_off"></li><li data-i="pc5"></li></ul></div></div></div></div><div class="mpanel" id="mp-on" role="tabpanel" hidden><div class="mgrid"><div><div class="mshort"><span class="eyebrow" data-i="m_short"></span><ol><li data-i="os_s1"></li><li data-i="on_s2"></li><li data-i="os_s3"></li></ol></div><ol class="steps-ol mst"><li><span class="n">1</span><div><b data-i="os1"></b><p data-i="os1d"></p><p class="mnote" data-i="os1n"></p></div></li><li><span class="n">2</span><div><b data-i="on2"></b><p data-i="on2d"></p><p class="mnote" data-i="on2n"></p></div></li><li><span class="n">3</span><div><b data-i="os3"></b><p data-i="os3d"></p><div class="vs"><div class="no"><b data-i="os3a"></b><span data-i="os3ad"></span></div><div class="yes"><b data-i="os3b"></b><span data-i="os3bd"></span></div></div><p class="mnote" data-i="os3n"></p></div></li></ol></div><div><div class="card qrcard"><h3 data-i="oq_t"></h3><p class="muted small" style="margin-top:6px" data-i="oq_d"></p><div class="qrline"><span class="early" data-i="oq_early"></span><span class="ok" data-i="oq_ok"></span><span class="late" data-i="oq_late"></span></div><div class="qrlbl"><span data-i="oq_l1"></span><span data-i="oq_l2"></span><span data-i="oq_l3"></span></div><p class="small" style="margin-top:10px;font-weight:600" data-i="oq_when"></p></div><div class="card dark" style="margin-top:12px"><h3 data-i="m_ck"></h3><ul class="okl"><li data-i="oc1"></li><li data-i="oc2"></li><li data-i="oc3"></li></ul></div></div></div></div><div class="mpanel" id="mp-off" role="tabpanel" hidden><div class="mgrid"><div><div class="mshort"><span class="eyebrow" data-i="m_short"></span><ol><li data-i="os_s1"></li><li data-i="off_s2"></li><li data-i="os_s3"></li></ol></div><ol class="steps-ol mst"><li><span class="n">1</span><div><b data-i="os1"></b><p data-i="os1d"></p><p class="mnote" data-i="os1n"></p></div></li><li><span class="n">2</span><div><b data-i="off2"></b><p data-i="off2d"></p><p class="mnote" data-i="off2n"></p></div></li><li><span class="n">3</span><div><b data-i="os3"></b><p data-i="os3d"></p><div class="vs"><div class="no"><b data-i="os3a"></b><span data-i="os3ad"></span></div><div class="yes"><b data-i="os3b"></b><span data-i="os3bd"></span></div></div><p class="mnote" data-i="os3n"></p></div></li></ol></div><div><div class="card qrcard"><h3 data-i="oq_t"></h3><p class="muted small" style="margin-top:6px" data-i="oq_d"></p><div class="qrline"><span class="early" data-i="oq_early"></span><span class="ok" data-i="oq_ok"></span><span class="late" data-i="oq_late"></span></div><div class="qrlbl"><span data-i="oq_l1"></span><span data-i="oq_l2"></span><span data-i="oq_l3"></span></div><p class="small" style="margin-top:10px;font-weight:600" data-i="oq_when"></p><div class="mwarn geo" style="margin-top:12px">📍 <span data-i="off_geo"></span></div></div><div class="card dark" style="margin-top:12px"><h3 data-i="m_ck"></h3><ul class="okl"><li data-i="oc0"></li><li data-i="oc1"></li><li data-i="oc2"></li><li data-i="oc3"></li></ul></div></div></div></div>
+</section>
+
 <!-- CONTACTS -->
 <section id="contacts">
   <div class="sec-head">
@@ -897,7 +944,7 @@ y_buy:["Денежный выкуп ST","ST ақшалай сатып алу","B
 y_buyd:["Чем раньше закрываете, тем дешевле. Формула и калькулятор — ниже.","Неғұрлым ерте жапсаңыз, соғұрлым арзан. Формула мен калькулятор — төменде.","The earlier you close, the cheaper it is. Formula and calculator below."],
 fx_e:["Приложение №2 к Регламенту","Регламенттің №2 Қосымшасы","Annex 2 to the Regulations"],
 fx_t:["Формула денежного выкупа ST","ST ақшалай сатып алу формуласы","ST buy-out formula"],
-fx_mrp:["Месячный расчётный показатель. В 2026 году — 4 325 ₸. Меняется ежегодно.","Айлық есептік көрсеткіш. 2026 жылы — 4 325 ₸. Жыл сайын өзгереді.","Monthly calculation index. 4,325 ₸ in 2026; changes every year."],
+fx_mrp:["Месячный расчётный показатель. Текущее значение — 4 693 ₸. Меняется ежегодно.","Айлық есептік көрсеткіш. Ағымдағы мәні — 4 693 ₸. Жыл сайын өзгереді.","Monthly calculation index. Currently 4,693 ₸; changes every year."],
 fx_m:["МРП","АЕК","MCI"],
 fx_li:["Индекс Лиги","Лига индексі","League index"],
 fx_gi:["Индекс Грейда","Грейд индексі","Grade index"],
@@ -911,7 +958,7 @@ cl_debt:["Долг, ST","Қарыз, ST","Debt, ST"],
 cl_one:["Цена 1 ST","1 ST бағасы","Price of 1 ST"],
 cl_tot:["Сумма выкупа","Сатып алу сомасы","Total buy-out"],
 tb_t:["Стоимость выкупа 1 ST по Лигам и Грейдам","Лигалар мен Грейдтер бойынша 1 ST сатып алу құны","Price of 1 ST by League and Grade"],
-fx_note:["Таблица и калькулятор носят справочный характер: суммы рассчитаны по МРП 2026 года и пересчитываются при его изменении. Точная сумма — в личном кабинете.","Кесте мен калькулятор анықтамалық сипатта: сомалар 2026 жылғы АЕК бойынша есептелген және ол өзгергенде қайта есептеледі. Нақты сома — жеке кабинетте.","The table and calculator are for reference: amounts use the 2026 MCI and are recalculated when it changes. The exact amount is in your dashboard."],
+fx_note:["Таблица и калькулятор носят справочный характер: суммы рассчитаны по текущему МРП (4 693 ₸) и пересчитываются при его изменении. Точная сумма — в личном кабинете.","Кесте мен калькулятор анықтамалық сипатта: сомалар ағымдағы АЕК (4 693 ₸) бойынша есептелген және ол өзгергенде қайта есептеледі. Нақты сома — жеке кабинетте.","The table and calculator are for reference: amounts use the current MCI (4,693 ₸) and are recalculated when it changes. The exact amount is in your dashboard."],
 y_b1:["до 31 марта","31 наурызға дейін","by 31 March"],
 y_b2:["до 30 июня","30 маусымға дейін","by 30 June"],
 
@@ -976,6 +1023,95 @@ ig3s:["Как прошла встреча резидентов","Резиден�
 ig4:["10 направлений: как получить ST","10 бағыт: ST қалай алуға болады","10 directions to earn ST"], ig4s:["Листайте карусель","Каруселді сырғытыңыз","Swipe the carousel"],
 ig5:["Что такое Social Impact","Social Impact деген не","What is Social Impact"], ig5s:["Объясняем за минуту","Бір минутта түсіндіреміз","Explained in a minute"],
 ig6:["Новости — в Telegram","Жаңалықтар — Telegram-да","News on Telegram"],
+tab_pon:["Участвую онлайн", "Онлайн қатысамын", "Attending online"],
+tab_poff:["Участвую офлайн", "Офлайн қатысамын", "Attending offline"],
+p_s3_on:["Подключитесь к Zoom и отсканируйте QR", "Zoom-ға қосылып, QR-кодты сканерлеңіз", "Join Zoom and scan the QR"],
+p_s3_off:["Отсканируйте QR на входе", "Кіреберісте QR-кодты сканерлеңіз", "Scan the QR at the entrance"],
+ps3d_on:["Скачайте приложение Astana Hub и заранее войдите в аккаунт: QR сканируется в приложении.", "Astana Hub қосымшасын жүктеп, аккаунтқа алдын ала кіріңіз: QR қосымшада сканерленеді.", "Install the Astana Hub app and log in in advance: the QR is scanned in the app."],
+ps3d_off:["Скачайте приложение Astana Hub, войдите в аккаунт и включите геолокацию на телефоне: при скане приложение проверяет, что вы на месте.", "Astana Hub қосымшасын жүктеп, аккаунтқа кіріп, телефонда геолокацияны қосыңыз: сканерлеу кезінде қосымша сіздің орында екеніңізді тексереді.", "Install the Astana Hub app, log in and turn on location: when you scan, the app checks that you're on site."],
+ps4_on:["Подключитесь к Zoom и отсканируйте QR", "Zoom-ға қосылып, QR-кодты сканерлеңіз", "Join Zoom and scan the QR"],
+ps4d_on:["Подключитесь к Zoom-сессии, попросите у организатора актуальный QR-код и отсканируйте его за 10–15 минут до начала или во время мероприятия: «Профиль» → «QR код» → «Сканировать QR-код».", "Zoom-сессияға қосылып, ұйымдастырушыдан өзекті QR-кодты сұраңыз және оны басталуына 10–15 минут қалғанда немесе іс-шара барысында сканерлеңіз: «Профиль» → «QR код» → «Сканировать QR-код».", "Join the Zoom session, ask the organiser for the current QR code and scan it 10–15 minutes before the start or during the event: “Профиль” → “QR код” → “Сканировать QR-код”."],
+ps4_off:["Отсканируйте QR на входе", "Кіреберісте QR-кодты сканерлеңіз", "Scan the QR at the entrance"],
+ps4d_off:["За 10–15 минут до начала или во время мероприятия отсканируйте QR на входе: «Профиль» → «QR код» → «Сканировать QR-код». Геолокация должна быть включена.", "Басталуына 10–15 минут қалғанда немесе іс-шара барысында кіреберістегі QR-кодты сканерлеңіз: «Профиль» → «QR код» → «Сканировать QR-код». Геолокация қосулы болуы керек.", "10–15 minutes before the start or during the event, scan the QR at the entrance: “Профиль” → “QR код” → “Сканировать QR-код”. Location must be on."],
+ps_geo:["Если геолокация выключена или вы далеко от места проведения, скан не пройдёт и ST не начислятся.", "Геолокация өшірулі болса немесе сіз өткізу орнынан алыс болсаңыз, сканерлеу өтпейді және ST берілмейді.", "If location is off or you're far from the venue, the scan fails and no ST are credited."],
+pc2_on:["Приложение установлено, вы вошли в аккаунт", "Қосымша орнатылған, аккаунтқа кірдіңіз", "App installed and you're logged in"],
+pc3_off:["QR отсканирован на входе за 10–15 минут до начала или во время мероприятия", "QR кіреберісте басталуына 10–15 минут қалғанда немесе іс-шара барысында сканерленді", "QR scanned at the entrance 10–15 min before the start or during the event"],
+nav_memos:["Памятки", "Жадынамалар", "Memos"],
+mm_e:["Новое · Памятки по мероприятиям", "Жаңа · Іс-шаралар бойынша жадынамалар", "New · Event memos"],
+mm_t:["Как получить ST за мероприятия", "Іс-шаралар үшін ST қалай алуға болады", "How to earn ST for events"],
+mm_lead:["Памятки для участников и для организаторов онлайн- и офлайн-мероприятий. Главное правило одно: Social token начисляются только после скана QR в приложении Astana Hub.", "Қатысушыларға және онлайн, офлайн іс-шараларды ұйымдастырушыларға арналған жадынамалар. Басты ереже біреу: Social token тек Astana Hub қосымшасында QR сканерленгеннен кейін беріледі.", "Memos for participants and for organisers of online and offline events. One key rule: Social tokens are credited only after the QR is scanned in the Astana Hub app."],
+tab_p:["Я участник", "Мен қатысушымын", "I'm attending"],
+tab_on:["Организую онлайн", "Онлайн ұйымдастырамын", "Organising online"],
+tab_off:["Организую офлайн", "Офлайн ұйымдастырамын", "Organising offline"],
+m_short:["Коротко", "Қысқаша", "In short"],
+m_ck:["Чек-лист", "Чек-парақ", "Checklist"],
+p_s1:["Найдите мероприятие и нажмите «Участвовать»", "Іс-шараны тауып, «Участвовать» батырмасын басыңыз", "Find the event and click “Участвовать” (Participate)"],
+p_s2:["Выберите компанию — участника Astana Hub", "Astana Hub қатысушысы компанияны таңдаңыз", "Select a company that is an Astana Hub member"],
+p_s3:["Отсканируйте QR на мероприятии", "Іс-шарада QR-кодты сканерлеңіз", "Scan the QR code at the event"],
+p_s4:["Статус «Посещён» = Social token", "«Посещён» мәртебесі = Social token", "Status “Посещён” (Attended) = Social token"],
+ps1:["Найдите мероприятие", "Іс-шараны табыңыз", "Find the event"],
+ps1d:["Каталог мероприятий на astanahub.com или в приложении Astana Hub → выберите мероприятие → «Участвовать». Откроется один из двух вариантов регистрации:", "astanahub.com сайтындағы немесе Astana Hub қосымшасындағы іс-шаралар каталогы → іс-шараны таңдаңыз → «Участвовать». Тіркелудің екі нұсқасының бірі ашылады:", "Event catalogue on astanahub.com or in the Astana Hub app → choose the event → “Участвовать”. One of two registration options opens:"],
+ps1a:["Форма Astana Hub", "Astana Hub формасы", "Astana Hub form"],
+ps1ad:["Заявка внутри сайта или приложения. После отправки — статус «Зарегистрирован».", "Өтінім сайт немесе қосымша ішінде толтырылады. Жібергеннен кейін — «Зарегистрирован» мәртебесі.", "You apply inside the site or app. After sending, your status is “Зарегистрирован” (Registered)."],
+ps1b:["Внешняя ссылка", "Сыртқы сілтеме", "External link"],
+ps1bd:["Регистрация у организатора. Astana Hub её не видит — статус появится только после скана QR.", "Тіркелу ұйымдастырушы жағында. Astana Hub оны көрмейді — мәртебе тек QR сканерленгеннен кейін пайда болады.", "Registration is on the organiser's side. Astana Hub can't see it, so the status appears only after the QR scan."],
+ps2:["Выберите компанию в заявке", "Өтінімде компанияны таңдаңыз", "Select your company in the application"],
+ps2d:["Social token начисляются только компаниям с меткой «Участник Astana Hub».", "Social token тек «Участник Astana Hub» белгісі бар компанияларға беріледі.", "Social tokens go only to companies marked “Участник Astana Hub” (Astana Hub member)."],
+ps2n1:["Аккаунт должен быть привязан к компании. Если вас нет в сотрудниках, компания не получит ST за ваше участие.", "Аккаунт компанияға тіркелген болуы керек. Егер сіз қызметкерлер тізімінде болмасаңыз, компания сіздің қатысуыңыз үшін ST алмайды.", "Your account must be linked to the company. If you're not listed as an employee, the company gets no ST for your attendance."],
+ps2n2:["Есть лимиты: число сотрудников, за которых начисляются ST, зависит от Лиги компании.", "Лимиттер бар: ST берілетін қызметкерлер саны компания Лигасына байланысты.", "There are caps: how many employees earn ST depends on the company's League."],
+ps3:["Подготовьтесь заранее", "Алдын ала дайындалыңыз", "Prepare in advance"],
+ps3d:["Скачайте приложение Astana Hub и войдите в аккаунт. Для офлайн-мероприятий включите геолокацию: при скане приложение проверяет, что вы на месте.", "Astana Hub қосымшасын жүктеп, аккаунтқа кіріңіз. Офлайн іс-шаралар үшін геолокацияны қосыңыз: сканерлеу кезінде қосымша сіздің орында екеніңізді тексереді.", "Install the Astana Hub app and log in. For offline events, turn on location: the app checks you're on site when you scan."],
+ps4:["Отсканируйте QR в день мероприятия", "Іс-шара күні QR-кодты сканерлеңіз", "Scan the QR on the day"],
+ps4d:["За 10–15 минут до начала или во время мероприятия: «Профиль» → «QR код» → «Сканировать QR-код».", "Басталуына 10–15 минут қалғанда немесе іс-шара барысында: «Профиль» → «QR код» → «Сканировать QR-код».", "10–15 minutes before the start or during the event: “Профиль” → “QR код” → “Сканировать QR-код”."],
+ps4a:["Онлайн", "Онлайн", "Online"],
+ps4ad:["Подключитесь к Zoom-сессии, попросите у организатора актуальный QR и отсканируйте его.", "Zoom-сессияға қосылып, ұйымдастырушыдан өзекті QR-кодты сұрап, оны сканерлеңіз.", "Join the Zoom session, ask the organiser for the current QR and scan it."],
+ps4b:["Офлайн", "Офлайн", "Offline"],
+ps4bd:["Отсканируйте QR на входе. Геолокация должна быть включена.", "Кіреберісте QR-кодты сканерлеңіз. Геолокация қосулы болуы керек.", "Scan the QR at the entrance. Location must be on."],
+ps_warn:["Онлайн: обязательно присутствуйте в Zoom-сессии — участие отслеживается. Скан QR без фактического участия и передача QR-кода третьим лицам считаются нарушением и дополнительно штрафуются.", "Онлайн: Zoom-сессияда міндетті түрде болыңыз — қатысу бақыланады. Нақты қатыспай QR сканерлеу және QR-кодты үшінші тұлғаларға беру бұзушылық болып саналады және қосымша айыппұл салынады.", "Online: you must actually be in the Zoom session; attendance is tracked. Scanning the QR without attending or passing it to others is a violation and carries an additional penalty."],
+pf_t:["Путь к Social token", "Social token-ге жол", "The path to Social tokens"],
+pf1:["Регистрация", "Тіркелу", "Registration"],
+pf2:["Скан QR", "QR сканерлеу", "QR scan"],
+pf3:["Статус «Посещён»", "«Посещён» мәртебесі", "Status “Посещён”"],
+pf_imp:["Регистрация сама по себе токены не приносит: ST начисляются только при статусе «Посещён». Если вы регистрировались по внешней ссылке, статус появится автоматически после скана QR.", "Тіркелудің өзі токен әкелмейді: ST тек «Посещён» мәртебесі болғанда беріледі. Сыртқы сілтеме арқылы тіркелсеңіз, мәртебе QR сканерленгеннен кейін автоматты түрде пайда болады.", "Registration alone earns nothing: ST are credited only with the “Посещён” status. If you registered via an external link, the status appears automatically after the QR scan."],
+pc1:["Аккаунт привязан к компании — участнику Astana Hub", "Аккаунт Astana Hub қатысушысы компанияға тіркелген", "Account linked to an Astana Hub member company"],
+pc2:["Приложение установлено, геолокация включена", "Қосымша орнатылған, геолокация қосулы", "App installed, location on"],
+pc3:["QR отсканирован за 10–15 минут до начала или во время мероприятия", "QR басталуына 10–15 минут қалғанда немесе іс-шара барысында сканерленді", "QR scanned 10–15 min before the start or during the event"],
+pc4:["Онлайн: вы в Zoom-сессии и никому не передаёте QR", "Онлайн: сіз Zoom-сессиядасыз және QR-ды ешкімге бермейсіз", "Online: you're in the Zoom session and don't share the QR"],
+pc5:["В приложении статус «Посещён»", "Қосымшада «Посещён» мәртебесі", "App shows the “Посещён” status"],
+os_s1:["Компания — участник Astana Hub", "Компания — Astana Hub қатысушысы", "Company is an Astana Hub member"],
+on_s2:["Ссылка на онлайн-мероприятие", "Онлайн іс-шараға сілтеме", "Link to the online event"],
+off_s2:["Верная точка на карте", "Картадағы дұрыс нүкте", "Correct pin on the map"],
+os_s3:["QR-код на самом мероприятии", "Іс-шараның өзінде QR-код", "QR code shown at the event"],
+os1:["Выберите компанию", "Компанияны таңдаңыз", "Choose the company"],
+os1d:["Поле обязательное. Опубликовать мероприятие можно только от компании с меткой «Участник Astana Hub». Выбирать компанию может Владелец или Советник.", "Міндетті өріс. Іс-шараны тек «Участник Astana Hub» белгісі бар компания атынан жариялауға болады. Компанияны Иесі немесе Кеңесші таңдай алады.", "Required field. Events can be published only on behalf of a company marked “Участник Astana Hub”. The Owner or an Advisor can choose the company."],
+os1n:["Компании без метки недоступны для выбора. Если вашей компании нет в списке, проверьте её статус участника.", "Белгісі жоқ компанияларды таңдау мүмкін емес. Компанияңыз тізімде болмаса, оның қатысушы мәртебесін тексеріңіз.", "Companies without the mark can't be selected. If yours isn't listed, check its member status."],
+on2:["Добавьте ссылку на мероприятие", "Іс-шараға сілтеме қосыңыз", "Add the event link"],
+on2d:["В поле «Формат» выберите «Онлайн» и укажите ссылку для подключения: Zoom, Google Meet, YouTube и т.п.", "«Формат» өрісінде «Онлайн» таңдап, қосылуға арналған сілтемені көрсетіңіз: Zoom, Google Meet, YouTube және т.б.", "In “Формат”, choose “Онлайн” and add the joining link: Zoom, Google Meet, YouTube, etc."],
+on2n:["Без ссылки участники не смогут подключиться. Проверьте, что ссылка начинается с https:// и открывается.", "Сілтемесіз қатысушылар қосыла алмайды. Сілтеме https:// деп басталатынын және ашылатынын тексеріңіз.", "Without a link, participants can't join. Check it starts with https:// and opens."],
+off2:["Укажите адрес и точку на карте", "Мекенжай мен картадағы нүктені көрсетіңіз", "Set the address and map pin"],
+off2d:["В поле «Формат» выберите «Офлайн», затем город и адрес. Выберите адрес из подсказки — точка на карте встанет автоматически.", "«Формат» өрісінде «Офлайн», содан кейін қала мен мекенжайды таңдаңыз. Мекенжайды ұсыныстан таңдаңыз — картадағы нүкте автоматты түрде қойылады.", "In “Формат”, choose “Офлайн”, then the city and address. Pick the address from the suggestions and the pin is placed automatically."],
+off2n:["Проверьте красный маркер и при необходимости передвиньте его вручную: по этой точке проверяется геопозиция при скане QR.", "Қызыл маркерді тексеріп, қажет болса қолмен жылжытыңыз: QR сканерлеу кезінде геопозиция осы нүкте бойынша тексеріледі.", "Check the red marker and move it by hand if needed: location is verified against this point when the QR is scanned."],
+os3:["Собственная ссылка для приёма заявок", "Өтінім қабылдауға арналған жеке сілтеме", "Your own registration link"],
+os3d:["Если включено «Использовать собственную ссылку для приёма заявок», участники регистрируются вне Astana Hub, и платформа этих регистраций не видит.", "«Использовать собственную ссылку для приёма заявок» қосулы болса, қатысушылар Astana Hub-тан тыс тіркеледі және платформа бұл тіркелулерді көрмейді.", "If “Использовать собственную ссылку для приёма заявок” is on, people register outside Astana Hub and the platform can't see those registrations."],
+os3a:["Регистрация по вашей ссылке", "Сіздің сілтемеңіз бойынша тіркелу", "Registration via your link"],
+os3ad:["Посещение не засчитывается, ST не начисляются.", "Қатысу есептелмейді, ST берілмейді.", "Attendance doesn't count; no ST."],
+os3b:["Скан QR на мероприятии", "Іс-шарада QR сканерлеу", "QR scan at the event"],
+os3bd:["Посещение засчитывается, ST начисляются.", "Қатысу есептеледі, ST беріледі.", "Attendance counts; ST are credited."],
+os3n:["Посещение считается успешным только после скана QR в приложении Astana Hub — обязательно покажите QR во время мероприятия.", "Қатысу тек Astana Hub қосымшасында QR сканерленгеннен кейін сәтті саналады — іс-шара кезінде QR-кодты міндетті түрде көрсетіңіз.", "Attendance counts only after the QR is scanned in the Astana Hub app, so be sure to show the QR during the event."],
+oq_t:["QR-код мероприятия", "Іс-шараның QR-коды", "Event QR code"],
+oq_d:["Создаётся автоматически после одобрения и публикации мероприятия: страница мероприятия → вкладка «QR-код». Выберите размер, ориентацию, цвет и язык и скачайте постер. Участник сканирует QR — посещение засчитывается, ST начисляются автоматически.", "Іс-шара мақұлданып, жарияланғаннан кейін автоматты түрде жасалады: іс-шара беті → «QR-код» қойындысы. Өлшемін, бағдарын, түсін және тілін таңдап, постерді жүктеп алыңыз. Қатысушы QR сканерлейді — қатысу есептеледі, ST автоматты түрде беріледі.", "Generated automatically once the event is approved and published: event page → “QR-код” tab. Choose size, orientation, colour and language and download the poster. When a participant scans it, attendance counts and ST are credited automatically."],
+oq_early:["Рано", "Ерте", "Too early"],
+oq_ok:["Скан работает", "Сканерлеу жұмыс істейді", "Scanning works"],
+oq_late:["Поздно", "Кеш", "Too late"],
+oq_l1:["за 10–15 мин", "10–15 мин бұрын", "10–15 min before"],
+oq_l2:["начало", "басталуы", "start"],
+oq_l3:["окончание", "аяқталуы", "end"],
+oq_when:["Показывайте QR минимум за 10–15 минут до начала и до самого окончания.", "QR-кодты басталуына кемінде 10–15 минут қалғаннан бастап аяқталғанға дейін көрсетіңіз.", "Show the QR from at least 10–15 minutes before the start until the very end."],
+off_geo:["Проверка геопозиции: приложение сверяет местоположение участника с точкой на карте. Если точка указана неверно или участник далеко — скан не пройдёт, и ST не начислятся.", "Геопозицияны тексеру: қосымша қатысушының орнын картадағы нүктемен салыстырады. Нүкте қате көрсетілсе немесе қатысушы алыста болса — сканерлеу өтпейді және ST берілмейді.", "Location check: the app compares the participant's location with the map pin. If the pin is wrong or they're too far away, the scan fails and no ST are credited."],
+oc0:["Точка на карте совпадает с местом проведения", "Картадағы нүкте өткізу орнымен сәйкес келеді", "Map pin matches the venue"],
+oc1:["Мероприятие одобрено и опубликовано", "Іс-шара мақұлданған және жарияланған", "Event approved and published"],
+oc2:["QR-постер скачан заранее", "QR-постер алдын ала жүктелген", "QR poster downloaded in advance"],
+oc3:["QR показан за 10–15 минут до начала и до окончания", "QR басталуына 10–15 минут қалғаннан аяқталғанға дейін көрсетілді", "QR shown from 10–15 min before the start until the end"],
 ft:["Добро пожаловать в Astana Hub — вместе создаём будущее.","Astana Hub-қа қош келдіңіз — болашақты бірге құрамыз.","Welcome to Astana Hub. Let's build the future together."]
 };
 
@@ -1053,7 +1189,7 @@ const sv=$("#startVid");
 sv.parentElement.addEventListener("click",()=>{ if(sv.paused){sv.play();sv.parentElement.classList.remove("paused");} else {sv.pause();sv.parentElement.classList.add("paused");} });
 
 /* buy-out calculator */
-const MRP=4325, LG=["XS","S","M","L","XL"], GR=[["A",1.5],["B",2],["C",4],["D",6],["E",8],["F",10]], PLAN=[80,244,604,1004,1204];
+const MRP=4693, LG=["XS","S","M","L","XL"], GR=[["A",1.5],["B",2],["C",4],["D",6],["E",8],["F",10]], PLAN=[80,244,604,1004,1204];
 const price=(li,gi,d)=>Math.round(MRP*(0.33*li+0.67*gi)*d);
 const fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 let tblD=1.5;
@@ -1062,7 +1198,7 @@ function calc(){
   const p=price(li,gi,d);
   $("#cOne").textContent=fmt(p);
   $("#cTot").textContent=fmt(p*st);
-  $("#cMath").textContent=`4 325 × (0,33 × ${li} + 0,67 × ${String(gi).replace(".",",")}) × ${String(d).replace(".",",")} = ${fmt(p)}  ·  ${fmt(p)} × ${st} ST = ${fmt(p*st)}`;
+  $("#cMath").textContent=`4 693 × (0,33 × ${li} + 0,67 × ${String(gi).replace(".",",")}) × ${String(d).replace(".",",")} = ${fmt(p)}  ·  ${fmt(p)} × ${st} ST = ${fmt(p*st)}`;
   renderTbl(li,gi);
 }
 function renderTbl(li,gi){
@@ -1075,6 +1211,9 @@ function renderTbl(li,gi){
 ["#cLg","#cGr","#cD","#cST"].forEach(id=>$(id).addEventListener("input",calc));
 $$(".pdtabs button").forEach(b=>b.onclick=()=>{tblD=+b.dataset.d; renderTbl();});
 const _setLang=setLang; setLang=function(c){_setLang(c); calc();};
+
+/* event memos tabs */
+$$(".mtabs button").forEach(b=>b.onclick=()=>{$$(".mtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".mpanel").forEach(p=>p.hidden=p.id!=="mp-"+b.dataset.mt);});
 
 /* init */
 let start="ru";
